@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ 给你的一封信 ❤️</title>
+    <style>
+        :root {
+            --pink: #ff6b9d;
+            --pink-light: #ffa4c4;
+            --pink-dark: #e8456b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0c001a 0%, #1a0028 25%, #2d0033 50%, #1a0028 75%, #0c001a 100%);
+            background-size: 400% 400%;
+            animation: bgShift 20s ease infinite;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.8); }
+        }
+
+        /* Floating hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .floating-heart {
+            position: absolute;
+            font-size: var(--size);
+            animation: floatUp var(--dur) linear infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+            left: var(--x);
+            bottom: -50px;
+        }
+        @keyframes floatUp {
+            0%   { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+            10%  { opacity: 0.7; }
+            90%  { opacity: 0.3; }
+            100% { opacity: 0; transform: translateY(-110vh) rotate(var(--rot)) scale(1.2); }
+        }
+
+        /* Main card */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 32px;
+            padding: 60px 50px 50px;
+            max-width: 520px;
+            width: 90%;
+            text-align: center;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                0 0 120px rgba(255, 107, 157, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: cardIn 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        @keyframes cardIn {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .icon-row {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 32px;
+            letter-spacing: 4px;
+        }
+
+        .message {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            line-height: 2;
+            margin-bottom: 40px;
+            text-align: left;
+            padding: 0 10px;
+        }
+        .message .highlight {
+            color: var(--pink-light);
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--pink), transparent);
+            margin: 0 auto 36px;
+            border-radius: 2px;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            flex-direction: row;
+            position: relative;
+        }
+
+        .btn {
+            padding: 16px 48px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d, #e8456b);
+            color: white;
+            box-shadow: 0 8px 32px rgba(232, 69, 107, 0.45);
+            z-index: 20;
+        }
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(232, 69, 107, 0.6);
+        }
+        .btn-yes:active {
+            transform: scale(0.96);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.15s ease;
+            z-index: 15;
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Success overlay */
+        .success-overlay {
+            position: fixed;
+            z-index: 100;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-card {
+            background: rgba(30, 0, 20, 0.95);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 107, 157, 0.5);
+            border-radius: 32px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 460px;
+            width: 90%;
+            box-shadow: 0 0 100px rgba(255, 107, 157, 0.4);
+            animation: successIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes successIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-emoji {
+            font-size: 100px;
+            animation: bounce 0.6s ease-in-out infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        .success-title {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 20px 0 10px;
+        }
+        .success-msg {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* Confetti canvas */
+        #confetti {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 101;
+        }
+
+        /* Hint messages */
+        .hint {
+            position: fixed;
+            z-index: 50;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            pointer-events: none;
+            animation: hintFade 2s ease-out forwards;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.6);
+        }
+        @keyframes hintFade {
+            0%   { opacity: 0; transform: translateY(0); }
+            20%  { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-40px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .card { padding: 40px 24px 36px; border-radius: 24px; }
+            .title { font-size: 1.5rem; }
+            .message { font-size: 0.95rem; line-height: 1.8; }
+            .btn { padding: 14px 36px; font-size: 1rem; }
+            .buttons { gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stars background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Main card -->
+    <div class="card" id="card">
+        <div class="icon-row" id="iconRow">💌</div>
+        <div class="title" id="titleText">给你的一封信</div>
+        <div class="subtitle" id="subtitleText">· TENDER WORDS ·</div>
+
+        <div class="message" id="messageArea">
+            <p><span class="highlight">我喜欢你</span></p>
+            <p><span class="highlight">你愿意和我在一起吗？</span></p>
+        </div>
+
+        <div class="divider"></div>
+        <div class="question" id="questionText">💕 你的答案是？</div>
+
+        <div class="buttons" id="buttons">
+            <button class="btn btn-yes" id="btnYes" onclick="sayYes()">❤️ 我愿意</button>
+            <button class="btn btn-no" id="btnNo" onclick="handleReject()">我再想想</button>
+        </div>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti"></canvas>
+
+    <script>
+        // ============ STARS ============
+        function createStars() {
+            const container = document.getElementById('stars');
+            for (let i = 0; i < 120; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.5 + 1;
+                star.style.cssText = `
+                    width: ${size}px; height: ${size}px;
+                    top: ${Math.random() * 100}%;
+                    left: ${Math.random() * 100}%;
+                    --dur: ${Math.random() * 3 + 2}s;
+                    --delay: ${Math.random() * 4}s;
+                `;
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // ============ FLOATING HEARTS ============
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['💕', '💖', '💗', '💝', '✨', '💫', '🌸', '🩷'];
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-heart';
+                el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                el.style.cssText = `
+                    --size: ${Math.random() * 20 + 14}px;
+                    --dur: ${Math.random() * 10 + 10}s;
+                    --delay: ${Math.random() * 10}s;
+                    --x: ${Math.random() * 100}%;
+                    --rot: ${Math.random() * 360 - 180}deg;
+                `;
+                container.appendChild(el);
+            }
+        }
+        createFloatingHearts();
+
+        // ============ 告白文字轮次 ============
+        const iconRow    = document.getElementById('iconRow');
+        const titleText  = document.getElementById('titleText');
+        const subtitleText = document.getElementById('subtitleText');
+        const messageArea = document.getElementById('messageArea');
+        const questionText = document.getElementById('questionText');
+        const btnNo       = document.getElementById('btnNo');
+        const btnYes      = document.getElementById('btnYes');
+
+        // 每一轮：点击拒绝后，显示简短的撒娇/乞求文案
+        const rounds = [
+            {   // 0 — 初始告白
+                icon: '💌',
+                title: '给你的一封信',
+                subtitle: '· TENDER WORDS ·',
+                message: `<p><span class="highlight">我喜欢你</span></p><p><span class="highlight">你愿意，和我在一起吗？</span></p>`,
+                question: '💕 你的答案是？',
+                noText: '我再想想',
+            },
+            {   // 1
+                icon: '🥺',
+                title: '等等！',
+                subtitle: '',
+                message: `<p>真的不再考虑一下嘛？<br><span class="highlight">我是认真的。</span></p>`,
+                question: '再想想好不好？',
+                noText: '还是算了',
+            },
+            {   // 2
+                icon: '🙏',
+                title: '求求你了~',
+                subtitle: '',
+                message: `<p>就给我一个机会嘛~<br><span class="highlight">保证不会让你失望！</span></p>`,
+                question: '好不好嘛？',
+                noText: '不行',
+            },
+            {   // 3
+                icon: '✨',
+                title: '你看我！',
+                subtitle: '',
+                message: `<p>你看我眼睛，<br><span class="highlight">里面全是你诶~</span></p>`,
+                question: '一点心动都没有吗？',
+                noText: '没有',
+            },
+            {   // 4
+                icon: '😤',
+                title: '别急着拒绝嘛',
+                subtitle: '',
+                message: `<p>你明明也有点喜欢我对不对！<br><span class="highlight">承认吧！</span></p>`,
+                question: '对不对！',
+                noText: '才没有',
+            },
+            {   // 5
+                icon: '💝',
+                title: '最后最后',
+                subtitle: '',
+                message: `<p>好吧...但我不会放弃的。<br><span class="highlight">最后再问一次——<br>真的不能是我吗？</span></p>`,
+                question: '真的不行吗？',
+                noText: '嗯...还是不行',
+            },
+            {   // 6 — 最终轮，开启躲避模式
+                icon: '😭',
+                title: '',
+                subtitle: '',
+                message: `<p><span class="highlight">呜呜呜</span></p>`,
+                question: '',
+                noText: '狠心不愿意',
+            },
+        ];
+
+        let currentRound = 0;       // 当前轮次（0 是初始页）
+        let dodgeEnabled = false;  // 躲避模式是否开启
+
+        // 更新页面文字
+        function updateRound(index) {
+            const r = rounds[index];
+            iconRow.textContent = r.icon;
+            titleText.textContent = r.title;
+            subtitleText.textContent = r.subtitle;
+            // 空 subtitle 时隐藏，避免多余间距
+            subtitleText.style.display = r.subtitle ? '' : 'none';
+            messageArea.innerHTML = r.message;
+            questionText.textContent = r.question;
+            btnNo.textContent = r.noText;
+
+            // 卡片弹一下
+            const card = document.getElementById('card');
+            card.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            card.style.transform = 'scale(1.03)';
+            setTimeout(() => { card.style.transform = 'scale(1)'; }, 400);
+        }
+
+        // ============ 点击拒绝按钮 ============
+        function handleReject() {
+            // 如果躲避模式已开启，不处理（移动由 hover 负责）
+            if (dodgeEnabled) return;
+
+            currentRound++;
+
+            // 还没到最后轮：更新文字
+            if (currentRound < rounds.length - 1) {
+                updateRound(currentRound);
+
+                // "我愿意" 逐渐变大
+                const currentScale = parseFloat(btnYes.style.transform?.match(/scale\(([^)]+)\)/)?.[1] || 1);
+                const newScale = Math.min(currentScale + 0.08, 1.5);
+                btnYes.style.transform = `scale(${newScale})`;
+            }
+            // 到了最后一轮：更新文字 + 开启躲避模式
+            else {
+                updateRound(currentRound);
+                enableDodgeMode();
+            }
+        }
+
+        // ============ 躲避模式 ============
+        const dodgeHints = [
+            '哈哈，点不到~',
+            '就说了点左边嘛！',
+            '别挣扎了 😏',
+            '投降吧，选我愿意 ❤️',
+            '你手速不行啊~',
+            '再来再来！抓不到我的',
+            '乖乖点同意吧 ✨',
+            '命中注定你要点同意 💫',
+            '别白费力气了~',
+            '我可是练过的！',
+        ];
+        let dodgeCount = 0;
+
+        function showHint(x, y) {
+            const hint = document.createElement('div');
+            hint.className = 'hint';
+            hint.textContent = dodgeHints[dodgeCount % dodgeHints.length];
+            hint.style.left = x + 'px';
+            hint.style.top = y + 'px';
+            document.body.appendChild(hint);
+            setTimeout(() => hint.remove(), 2000);
+        }
+
+        function dodgeOnHover(e) {
+            if (!dodgeEnabled) return;
+            dodgeCount++;
+
+            const viewW = window.innerWidth;
+            const viewH = window.innerHeight;
+            const btnW = btnNo.offsetWidth;
+            const btnH = btnNo.offsetHeight;
+            const maxX = Math.max(10, viewW - btnW - 10);
+            const maxY = Math.max(10, viewH - btnH - 10);
+
+            // 首次触发：把按钮移到 body，脱离卡片的 transform 约束
+            if (btnNo.style.position !== 'fixed') {
+                const rect = btnNo.getBoundingClientRect();
+                document.body.appendChild(btnNo);
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = rect.left + 'px';
+                btnNo.style.top = rect.top + 'px';
+                btnNo.style.zIndex = '100';
+                btnNo.style.border = '2px dashed rgba(255,255,255,0.5)';
+            }
+
+            // 按钮当前位置中心
+            const btnRect = btnNo.getBoundingClientRect();
+            const btnCX = btnRect.left + btnRect.width / 2;
+            const btnCY = btnRect.top + btnRect.height / 2;
+
+            // 鼠标相对按钮中心的方向
+            const dx = e.clientX - btnCX;
+            const dy = e.clientY - btnCY;
+
+            // 跳到鼠标对面的屏幕半区 + 大范围随机
+            let newX, newY;
+
+            if (dx > 0) {
+                // 鼠标在右边 → 跳到左边半屏
+                newX = 10 + Math.random() * (viewW * 0.5 - btnW - 20);
+            } else {
+                // 鼠标在左边 → 跳到右边半屏
+                newX = viewW * 0.5 + Math.random() * (viewW * 0.5 - btnW - 20);
+            }
+
+            if (dy > 0) {
+                // 鼠标在下边 → 跳到上半屏
+                newY = 10 + Math.random() * (viewH * 0.5 - btnH - 20);
+            } else {
+                // 鼠标在上边 → 跳到下半屏
+                newY = viewH * 0.5 + Math.random() * (viewH * 0.5 - btnH - 20);
+            }
+
+            newX = Math.max(10, Math.min(maxX, newX));
+            newY = Math.max(10, Math.min(maxY, newY));
+
+            btnNo.style.left = newX + 'px';
+            btnNo.style.top = newY + 'px';
+            btnNo.style.transform = 'scale(1)';
+            btnNo.style.opacity = '1';
+
+            showHint(newX + btnRect.width / 2 - 40, newY - 25);
+
+            // "我愿意" 越变越大
+            const currentScale = parseFloat(btnYes.style.transform?.match(/scale\(([^)]+)\)/)?.[1] || 1);
+            const newScale = Math.min(currentScale + 0.04, 1.8);
+            btnYes.style.transform = `scale(${newScale})`;
+        }
+
+        function enableDodgeMode() {
+            dodgeEnabled = true;
+
+            // 不立即改变按钮位置，让它留在卡片原始位置
+            // 等鼠标碰到时才第一次弹开
+            btnNo.addEventListener('mouseenter', dodgeOnHover);
+
+            // 点击也触发移动
+            btnNo.onclick = (e) => {
+                if (dodgeEnabled) {
+                    const rect = btnNo.getBoundingClientRect();
+                    showHint(rect.left + rect.width / 2 - 40, rect.top - 25);
+                    dodgeOnHover(e);
+                }
+            };
+        }
+
+        // ============ CONFETTI ============
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const pieces = [];
+            const colors = [
+                '#ff6b9d', '#ffa4c4', '#e8456b', '#ff477e',
+                '#ff0a54', '#ff85a1', '#ffb3c6', '#ffc2d1',
+                '#ffd1dc', '#ffe0e8', '#fff0f3', '#ffffff',
+            ];
+
+            for (let i = 0; i < 250; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 12 + 5,
+                    h: Math.random() * 8 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: Math.random() * 3 + 2,
+                    rot: Math.random() * 360,
+                    rotV: (Math.random() - 0.5) * 10,
+                    gravity: 0.03,
+                    shape: Math.random() > 0.5 ? 'rect' : 'heart',
+                });
+            }
+
+            function drawHeart(ctx, x, y, w, h, color) {
+                ctx.save();
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const s = Math.min(w, h) * 0.7;
+                const cx = x, cy = y;
+                ctx.moveTo(cx, cy);
+                ctx.bezierCurveTo(cx, cy - s / 2, cx - s, cy - s / 2, cx - s, cy);
+                ctx.bezierCurveTo(cx - s, cy + s * 0.6, cx, cy + s, cx, cy + s * 1.2);
+                ctx.bezierCurveTo(cx, cy + s, cx + s, cy + s * 0.6, cx + s, cy);
+                ctx.bezierCurveTo(cx + s, cy - s / 2, cx, cy - s / 2, cx, cy);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.vy += p.gravity;
+                    p.y += p.vy;
+                    p.vx *= 0.999;
+                    p.rot += p.rotV;
+                    p.rotV *= 0.99;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    if (p.shape === 'heart') {
+                        drawHeart(ctx, 0, 0, p.w, p.h, p.color);
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    }
+                    ctx.restore();
+                });
+
+                frame++;
+                if (frame < 400) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        // ============ SAY YES ============
+        function sayYes() {
+            launchConfetti();
+
+            const card = document.getElementById('card');
+            card.style.transition = 'all 0.5s ease';
+            card.style.transform = 'scale(0.8)';
+            card.style.opacity = '0';
+
+            // 隐藏躲避按钮
+            if (dodgeEnabled) {
+                btnNo.style.display = 'none';
+            }
+
+            setTimeout(() => {
+                const overlay = document.createElement('div');
+                overlay.className = 'success-overlay';
+                overlay.id = 'successOverlay';
+                overlay.innerHTML = `
+                    <div class="success-card">
+                        <div class="success-emoji">💖</div>
+                        <div class="success-title">我就知道你会答应！</div>
+                        <div class="success-msg">
+                            从今天开始，<br>
+                            你就是我最重要的人 ✨<br><br>
+                            愿以后每一个日出日落，<br>
+                            都有你在我身边 💕
+                        </div>
+                        <p style="color: rgba(255,255,255,0.4); font-size: 0.8rem;">
+                            💌 — 写给你的专属告白
+                        </p>
+                    </div>
+                `;
+                document.body.appendChild(overlay);
+
+                setTimeout(() => launchConfetti(), 800);
+                setTimeout(() => launchConfetti(), 1600);
+            }, 400);
+        }
+
+        // ============ 键盘彩蛋：按 Y 键 = 我愿意 ============
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'y' || e.key === 'Y') {
+                sayYes();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
