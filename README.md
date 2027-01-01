@@ -1,41 +1,7 @@
-# love-confession · 告白网页 💌
+# love-confession
 
-> 一封会「耍赖」的电子情书——星空、飘浮爱心与层层递进的俏皮文案，只为换你一句「我愿意」。
+A fun and creative confession webpage — starry sky, floating hearts, playful messages and a "Let me think again" button you can never catch. Open it and let the page do the sweet talking for you. 💘
 
-**在线体验：** <https://copper-x.github.io/love-confession/love-confession.html>
+**Try it online:** <https://copper-x.github.io/love-confession/love-confession.html>
 
-## 作品简介
-
-`love-confession` 是一个单文件的浪漫告白页面。打开它，就像拆开一封写给 TA 的信：深紫色星空与飘浮爱心缓缓铺开，一句「我喜欢你」之后，是越点越撒娇的挽回文案、越变越大的「❤️ 我愿意」，以及到了最后怎么也点不到的「我再想想」。
-
-没有后端、没有依赖、没有构建——一个 HTML 文件，双击即开，也可以直接发给那个特别的人，为告白添一点仪式感与小心机。
-
-## 互动玩法
-
-- **点击「❤️ 我愿意」**：爱心彩纸从天而降，进入专属告白结局
-- **点击「我再想想」**：文案逐轮变化，「我愿意」按钮越变越大
-- **坚持拒绝到最后一轮**：「我再想想」开启躲避模式，鼠标永远追不上它，还会弹出俏皮提示
-- **隐藏彩蛋**：按下键盘 `Y` 键，一键答应
-
-## 项目特点
-
-- **单文件交付**：全部内容都在这一个 `love-confession.html` 中，零依赖、零构建，双击即可打开
-- **纯原生实现**：纯 CSS + 原生 JavaScript 手写星空闪烁、爱心飘浮与爱心彩纸动画
-- **多端适配**：桌面端与手机端均可流畅体验
-
-## 使用与自定义
-
-1. 直接打开 `love-confession.html`，或访问上方在线体验地址
-2. 想发给特别的人：可部署到任意静态托管（GitHub Pages、Vercel 等），也可直接发送该 HTML 文件
-3. 想修改文案：编辑文件中的 `rounds` 数组，即可替换每一轮的图标、标题、文案与按钮文字
-
-## 技术栈
-
-HTML · CSS · 原生 JavaScript（无任何第三方库）
-
-## 目录结构
-
-```text
-love-confession/
-└── love-confession.html   # 告白网页（全部内容）
-```
+一个有趣又有创意的表白网页——星空闪烁、爱心飘浮、俏皮文案，还有那个永远躲不开的「我再想想」按钮。打开它，让网页替你把心里话说出来。💘
